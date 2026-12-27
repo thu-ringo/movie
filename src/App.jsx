@@ -13,7 +13,7 @@ function App() {
   const [searchData, setSearchData] = useState([]);
 
   const handleSearch = async (value) => {
-    const url = `https://api.themoviedb.org/3/search/movie?query=${value}&include_adult=false&language=vi&page=1`;
+    const url = `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(value)}&include_adult=false&language=vi&page=1`;
     const options = {
       method: "GET",
       headers: {
@@ -25,7 +25,7 @@ function App() {
     try {
       const response = await fetch(url, options);
       const data = await response.json();
-      setSearchData(data.results);
+      setSearchData(data.results ?? []);
     } catch (error) {
       console.log(error);
     }
@@ -52,8 +52,8 @@ function App() {
       try {
         const response = await Promise.all(urls.map(fetchMovies));
 
-        setTrendingMovies(response[0].results);
-        setTopRatedMovies(response[1].results);
+        setTrendingMovies(response[0].results ?? []);
+        setTopRatedMovies(response[1].results ?? []);
       } catch (error) {
         console.log(error);
       }
